@@ -1,0 +1,17 @@
+.flicker-text {
+  display: inline;
+}
+
+.flicker-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.flicker-space {
+  display: inline;
+}
+
+.flicker-char {
+  display: inline-block;
+  will-change: opacity, text-shadow;
+}

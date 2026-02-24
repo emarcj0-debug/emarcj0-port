@@ -1,0 +1,135 @@
+.skills {
+  padding: var(--section-padding);
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-header {
+  margin-bottom: 60px;
+  text-align: center;
+}
+
+/* Category Blocks */
+.skills-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  align-items: center;
+}
+
+.skill-category-block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+}
+
+.category-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 12px;
+  justify-content: center;
+}
+
+.cat-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--accent-primary);
+  font-weight: 700;
+  min-width: 28px;
+}
+
+.cat-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+}
+
+.category-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.skill-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 14px;
+  cursor: default;
+  transition: all var(--transition-normal);
+}
+
+.skill-chip:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-4px);
+}
+
+.skill-chip-icon {
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tooltip name - only visible on hover */
+.skill-chip-name {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(20, 18, 40, 0.95);
+  border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.skill-chip-name::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--border-color);
+}
+
+.skill-chip:hover .skill-chip-name {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 768px) {
+  .category-skills-grid {
+    gap: 12px;
+  }
+  .skill-chip {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .skill-chip-icon {
+    font-size: 1.4rem;
+  }
+  .skill-chip-name {
+    font-size: 0.68rem;
+  }
+}

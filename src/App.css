@@ -1,0 +1,12 @@
+.App {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* No offset — sidebar floats over full-width content */
+@media (max-width: 1024px) {
+  .App > main,
+  .App > footer {
+    padding-top: 60px;
+  }
+}
