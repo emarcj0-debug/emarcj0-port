@@ -1,6 +1,6 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { FiGithub, FiExternalLink, FiCode, FiPenTool, FiMonitor } from 'react-icons/fi';
+import React, { useRef, useState } from 'react';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
+import { FiGithub, FiExternalLink, FiCode, FiPenTool, FiMonitor, FiX, FiArrowRight } from 'react-icons/fi';
 import ScrollGrid from './ScrollGrid';
 import FlickerText from './FlickerText';
 import './Projects.css';
@@ -16,13 +16,65 @@ const categories = [
 const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.15 });
+  const [showPrompt, setShowPrompt] = useState(false);
+
+  const handleViewAll = (e) => {
+    e.preventDefault();
+    setShowPrompt(true);
+  };
+
+  const handleRedirect = () => {
+    window.open('https://jay-marc-merilo-portfolio1.netlify.app/portfolio/', '_blank');
+    setShowPrompt(false);
+  };
 
   return (
     <section className="projects" id="projects" ref={ref}>
       <ScrollGrid fadeVariant="fade-bottom-left" />
 
-      {/* Background watermark */}
-      
+      {/* Prompt Modal */}
+      <AnimatePresence>
+        {showPrompt && (
+          <motion.div
+            className="prompt-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setShowPrompt(false)}
+          >
+            <motion.div
+              className="prompt-modal glass"
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              transition={{ duration: 0.3 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button className="prompt-close clickable" onClick={() => setShowPrompt(false)}>
+                <FiX />
+              </button>
+              <div className="prompt-icon">
+                <FiExternalLink />
+              </div>
+              <h3 className="prompt-title">Heads Up!</h3>
+              <p className="prompt-message">
+                The <strong>View All Projects</strong> page is still in progress. You will be
+                redirected to the old portfolio with the projects.
+              </p>
+              <div className="prompt-actions">
+                <button className="btn-primary clickable" onClick={handleRedirect}>
+                  Continue
+                  <FiArrowRight />
+                </button>
+                <button className="btn-outline clickable" onClick={() => setShowPrompt(false)}>
+                  Cancel
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="container">
         <div className="projects-split">
@@ -59,15 +111,13 @@ const Projects = () => {
             </p>
 
             <div className="projects-actions">
-              <a
-                href="https://github.com/emarcj0-debug?tab=repositories"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={handleViewAll}
                 className="btn-primary clickable"
               >
                 View all
                 <FiExternalLink />
-              </a>
+              </button>
               <a
                 href="https://github.com/emarcj0-debug"
                 target="_blank"

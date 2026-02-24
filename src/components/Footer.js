@@ -1,7 +1,6 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
-import { FiGithub, FiMail, FiArrowUp } from 'react-icons/fi';
+import { FiGithub, FiMail } from 'react-icons/fi';
 import { FaLinkedinIn } from 'react-icons/fa';
 import ScrollGrid from './ScrollGrid';
 import './Footer.css';
@@ -61,18 +60,6 @@ const Footer = () => {
 
         
       </div>
-
-      <motion.button
-        className="scroll-to-top clickable"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        aria-label="Scroll to top"
-      >
-        <FiArrowUp />
-      </motion.button>
     </footer>
   );
 };
