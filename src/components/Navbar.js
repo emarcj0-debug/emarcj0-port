@@ -74,7 +74,6 @@ const Navbar = () => {
 
       {/* Mobile Top Bar */}
       <div className="mobile-topbar">
-        <span className="mobile-topbar-title">JAY MARC</span>
         <button
           className="mobile-toggle clickable"
           onClick={() => setIsMobileOpen(!isMobileOpen)}

@@ -89,7 +89,7 @@ const Hero = () => {
                 <FiArrowDown />
               </button>
             </Link>
-            <a href="mailto:jaymarccmerilo@gmail.com">
+            <a href="/Merilo, Jay Marc C.pdf" download>
               <button className="btn-outline clickable">
                 <FiDownload />
                 DOWNLOAD CV

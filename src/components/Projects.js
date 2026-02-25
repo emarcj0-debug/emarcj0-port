@@ -1,8 +1,10 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
-import { FiGithub, FiExternalLink, FiCode, FiPenTool, FiMonitor, FiX, FiArrowRight } from 'react-icons/fi';
+import { FiGithub, FiExternalLink, FiCode, FiPenTool, FiMonitor, FiX, FiStar, FiMail } from 'react-icons/fi';
+import { FaLinkedinIn } from 'react-icons/fa';
 import ScrollGrid from './ScrollGrid';
 import FlickerText from './FlickerText';
+import Lenis from 'lenis';
 import './Projects.css';
 
 const categories = [
@@ -11,67 +13,194 @@ const categories = [
   { label: 'Full-stack Development', icon: <FiMonitor /> },
 ];
 
-
+const projectsData = [
+  {
+    title: 'InternTrack – Homepage',
+    description: 'The public-facing homepage of the InternTrack system, introducing the platform and its features to students and institutions.',
+    image: '/InternTrack-Homepage.png',
+    roles: ['Front-end Developer'],
+    special: false,
+    link: 'https://jay-marc-merilo-portfolio1.netlify.app/portfolio/',
+  },
+  {
+    title: 'InternTrack – Admin',
+    description: 'The admin dashboard of InternTrack for managing interns, tracking submissions, and overseeing institutional progress.',
+    image: '/Admin-InternTrack.png',
+    roles: ['Front-end Developer'],
+    special: false,
+    link: 'https://jay-marc-merilo-portfolio1.netlify.app/portfolio/',
+  },
+  {
+    title: 'Doki Takoyaki',
+    description: 'A landing page for a takoyaki food brand with a fun, vibrant design showcasing the menu and brand identity.',
+    image: '/Doki-Takoyaki.png',
+    roles: ['Front-end Developer'],
+    special: false,
+    link: 'https://jay-marc-merilo-portfolio1.netlify.app/portfolio/',
+  },
+  {
+    title: 'AutoSort',
+    description: 'A utility tool that automatically sorts and organizes data with a clean, efficient interface.',
+    image: '/AutoSort.png',
+    roles: ['Developer'],
+    special: false,
+    link: 'https://github.com/emarcj0-debug/Auto-SorterEXE',
+  },
+  {
+    title: 'Portfolio',
+    description: 'My personal portfolio website showcasing my projects, skills, and experience as a web developer and designer.',
+    image: '/My-Portfolio.png',
+    roles: ['Developer'],
+    special: false,
+    link: 'https://jay-marc-merilo-portfolio.netlify.app/',
+  },
+];
 
 const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.15 });
-  const [showPrompt, setShowPrompt] = useState(false);
+  const [showGallery, setShowGallery] = useState(false);
+
+  const galleryRef = useRef(null);
+
+  // Lock body scroll when gallery is open & init Lenis smooth scroll for gallery
+  useEffect(() => {
+    if (!showGallery) {
+      document.body.style.overflow = '';
+      return;
+    }
+    document.body.style.overflow = 'hidden';
+
+    const el = galleryRef.current;
+    if (!el) return;
+
+    const lenis = new Lenis({
+      wrapper: el,
+      content: el.firstElementChild,
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 2,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+      document.body.style.overflow = '';
+    };
+  }, [showGallery]);
 
   const handleViewAll = (e) => {
     e.preventDefault();
-    setShowPrompt(true);
-  };
-
-  const handleRedirect = () => {
-    window.open('https://jay-marc-merilo-portfolio1.netlify.app/portfolio/', '_blank');
-    setShowPrompt(false);
+    setShowGallery(true);
   };
 
   return (
     <section className="projects" id="projects" ref={ref}>
       <ScrollGrid fadeVariant="fade-bottom-left" />
 
-      {/* Prompt Modal */}
+      {/* Full-screen Projects Gallery */}
       <AnimatePresence>
-        {showPrompt && (
+        {showGallery && (
           <motion.div
-            className="prompt-overlay"
+            className="gallery-overlay"
+            ref={galleryRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            onClick={() => setShowPrompt(false)}
+            transition={{ duration: 0.3 }}
           >
-            <motion.div
-              className="prompt-modal glass"
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              transition={{ duration: 0.3 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button className="prompt-close clickable" onClick={() => setShowPrompt(false)}>
-                <FiX />
+            {/* Grid gradient background */}
+            <div className="gallery-grid-bg" />
+
+            <div className="gallery-content">
+              {/* Close Button */}
+              <button
+                className="gallery-close clickable"
+                onClick={() => setShowGallery(false)}
+              >
+                <FiX size={22} />
               </button>
-              <div className="prompt-icon">
-                <FiExternalLink />
+
+              {/* Gallery Header — centered */}
+              <div className="gallery-header">
+                <h2 className="gallery-title">PROJECTS</h2>
+                <p className="gallery-subtitle">
+                  This section showcases my innovative web development and collaborative projects.
+                  Each one reflects my passion for creating designs that are both visually appealing and functional.
+                </p>
               </div>
-              <h3 className="prompt-title">Heads Up!</h3>
-              <p className="prompt-message">
-                The <strong>View All Projects</strong> page is still in progress. You will be
-                redirected to the old portfolio with the projects.
-              </p>
-              <div className="prompt-actions">
-                <button className="btn-primary clickable" onClick={handleRedirect}>
-                  Continue
-                  <FiArrowRight />
-                </button>
-                <button className="btn-outline clickable" onClick={() => setShowPrompt(false)}>
-                  Cancel
-                </button>
+
+              {/* Projects Grid */}
+              <div className="gallery-grid">
+                {projectsData.map((project, index) => (
+                  <motion.a
+                    className="gallery-card"
+                    key={index}
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, y: 40 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, delay: index * 0.1 }}
+                  >
+                    <div className="gallery-card-image-wrapper">
+                      <div className="gallery-card-image">
+                        <img src={project.image} alt={project.title} />
+                      </div>
+                    </div>
+                    <div className="gallery-card-body">
+                      <div className="gallery-card-title-row">
+                        <h3>{project.title}</h3>
+                        {project.special && (
+                          <span className="gallery-badge">
+                            <FiStar size={12} />
+                            Special project
+                          </span>
+                        )}
+                      </div>
+                      <p className="gallery-card-desc">{project.description}</p>
+                      <div className="gallery-card-roles">
+                        <span className="gallery-roles-label">Role/s:</span>
+                        <div className="gallery-role-tags">
+                          {project.roles.map((role, i) => (
+                            <span key={i} className="gallery-role-tag">{role}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </motion.a>
+                ))}
               </div>
-            </motion.div>
+
+              {/* Gallery Footer */}
+              <div className="gallery-footer">
+                <div className="gallery-footer-divider" />
+                <div className="gallery-footer-main">
+                  <div className="gallery-footer-brand">
+                    <h4>Jay Marc C. Merilo</h4>
+                    <p>UI/UX Designer &amp; Developer</p>
+                  </div>
+                  <div className="gallery-footer-socials">
+                    <a href="https://github.com/emarcj0-debug" target="_blank" rel="noopener noreferrer" className="gallery-footer-social clickable" aria-label="GitHub">
+                      <FiGithub />
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" className="gallery-footer-social clickable" aria-label="LinkedIn">
+                      <FaLinkedinIn />
+                    </a>
+                    <a href="mailto:jaymarccmerilo@gmail.com" className="gallery-footer-social clickable" aria-label="Email">
+                      <FiMail />
+                    </a>
+                  </div>
+                </div>
+                <p className="gallery-footer-copyright">© 2026 Jay Marc. All rights reserved.</p>
+              </div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

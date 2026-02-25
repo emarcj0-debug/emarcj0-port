@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { FiUser, FiMapPin, FiCalendar, FiMonitor, FiLayout, FiShield, FiCode, FiPenTool, FiTrendingUp } from 'react-icons/fi';
+import { FiUser, FiMapPin, FiCalendar, FiMonitor, FiLayout, FiShield, FiCode, FiPenTool, FiTrendingUp, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
 import ScrollGrid from './ScrollGrid';
 import FlickerText from './FlickerText';
 import './About.css';
@@ -10,6 +10,43 @@ import './About.css';
 const About = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.2 });
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+  const touchStartX = useRef(null);
+
+  // Detect mobile
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 1024);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  // Auto-advance carousel on mobile
+  useEffect(() => {
+    if (!isMobile) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % 3);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isMobile, activeSlide]);
+
+  const handleTouchStart = useCallback((e) => {
+    touchStartX.current = e.touches[0].clientX;
+  }, []);
+
+  const handleTouchEnd = useCallback((e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        setActiveSlide((prev) => (prev + 1) % 3);
+      } else {
+        setActiveSlide((prev) => (prev - 1 + 3) % 3);
+      }
+    }
+    touchStartX.current = null;
+  }, []);
 
   const capabilities = [
     {
@@ -101,26 +138,65 @@ const About = () => {
           </motion.div>
         </div>
 
-        {/* Capabilities Cards */}
-        <div className="capabilities-grid">
-          {capabilities.map((cap, index) => (
-            <motion.div
-              className="capability-card glass"
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.3, y: 20 }}
-              transition={{ duration: 0.5, delay: 0.3 + index * 0.12 }}
-              whileHover={{ y: -6, borderColor: `${cap.color}40` }}
-            >
-              <div className="cap-number" style={{ color: cap.color }}>{cap.number}</div>
-              <h3>{cap.title}</h3>
-              <p>{cap.description}</p>
-              <div className="cap-icon" style={{ color: cap.color }}>
-                {cap.icon}
+        {/* Capabilities Cards — Carousel on mobile */}
+        <div
+          className={`capabilities-section ${isMobile ? 'carousel-mode' : ''}`}
+          onTouchStart={isMobile ? handleTouchStart : undefined}
+          onTouchEnd={isMobile ? handleTouchEnd : undefined}
+        >
+          <div
+            className="capabilities-grid"
+            style={isMobile ? { transform: `translateX(-${activeSlide * 100}%)` } : undefined}
+          >
+            {capabilities.map((cap, index) => (
+              <motion.div
+                className="capability-card glass"
+                key={index}
+                initial={{ opacity: 0, y: 40 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0.3, y: 20 }}
+                transition={{ duration: 0.5, delay: 0.3 + index * 0.12 }}
+                whileHover={!isMobile ? { y: -6, borderColor: `${cap.color}40` } : undefined}
+              >
+                <div className="cap-number" style={{ color: cap.color }}>{cap.number}</div>
+                <h3>{cap.title}</h3>
+                <p>{cap.description}</p>
+                <div className="cap-icon" style={{ color: cap.color }}>
+                  {cap.icon}
+                </div>
+                <div className="cap-glow" style={{ background: cap.color }} />
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Carousel dots & arrows — mobile only */}
+          {isMobile && (
+            <div className="carousel-controls">
+              <button
+                className="carousel-arrow clickable"
+                onClick={() => setActiveSlide((prev) => (prev - 1 + 3) % 3)}
+                aria-label="Previous"
+              >
+                <FiChevronLeft size={18} />
+              </button>
+              <div className="carousel-dots">
+                {capabilities.map((_, i) => (
+                  <button
+                    key={i}
+                    className={`carousel-dot clickable ${i === activeSlide ? 'active' : ''}`}
+                    onClick={() => setActiveSlide(i)}
+                    aria-label={`Slide ${i + 1}`}
+                  />
+                ))}
               </div>
-              <div className="cap-glow" style={{ background: cap.color }} />
-            </motion.div>
-          ))}
+              <button
+                className="carousel-arrow clickable"
+                onClick={() => setActiveSlide((prev) => (prev + 1) % 3)}
+                aria-label="Next"
+              >
+                <FiChevronRight size={18} />
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Info Cards Row */}

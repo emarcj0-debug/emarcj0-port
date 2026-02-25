@@ -284,24 +284,273 @@
 }
 
 @media (max-width: 1024px) {
-  .about-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  .about {
+    padding: 60px 0;
   }
 
-  .capabilities-grid {
+  .about-label-row {
+    margin-bottom: 24px;
+  }
+
+  .about-hero-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .about-intro {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .about-hero-right {
+    gap: 20px;
+  }
+
+  .about-exploring {
+    padding: 20px;
   }
 
   .about-info-row {
     grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .about-info-card {
+    padding: 14px 18px;
+  }
+
+  .about-stats {
+    padding: 20px;
+    gap: 24px;
+  }
+
+  .stat-number {
+    font-size: 1.6rem;
+  }
+
+  /* Carousel mode for capabilities */
+  .capabilities-section.carousel-mode {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 32px;
+  }
+
+  .carousel-mode .capabilities-grid {
+    display: flex !important;
+    grid-template-columns: unset !important;
+    gap: 0;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 0;
+    width: 100%;
+  }
+
+  .carousel-mode .capability-card {
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 24px;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  .carousel-mode .cap-number {
+    font-size: 1.5rem;
+  }
+
+  .carousel-mode .capability-card h3 {
+    font-size: 1rem;
+  }
+
+  .carousel-mode .capability-card p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  /* Carousel controls */
+  .carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .carousel-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .carousel-arrow:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+    background: rgba(124, 106, 239, 0.1);
+  }
+
+  .carousel-dots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+  }
+
+  .carousel-dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: var(--accent-primary);
   }
 }
 
 @media (max-width: 768px) {
+  .about {
+    padding: 50px 0;
+  }
+
+  .about-label-row {
+    margin-bottom: 16px;
+  }
+
+  .about-hero-grid {
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .section-big-title {
+    margin-bottom: 12px;
+  }
+
+  .about-name-line {
+    font-size: 0.85rem;
+    margin-top: 10px;
+  }
+
+  .about-role-tags {
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .about-role-tag {
+    padding: 4px 12px;
+    font-size: 0.72rem;
+  }
+
+  .about-intro {
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .about-exploring {
+    padding: 16px;
+  }
+
+  .exploring-header {
+    margin-bottom: 10px;
+  }
+
+  .exploring-header h4 {
+    font-size: 0.95rem;
+  }
+
+  .exploring-tags {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .exploring-tag {
+    padding: 4px 10px;
+    font-size: 0.65rem;
+  }
+
+  .exploring-quote {
+    font-size: 0.78rem;
+    padding-left: 12px;
+  }
+
+  .capabilities-section.carousel-mode {
+    margin-bottom: 24px;
+  }
+
+  .carousel-mode .capability-card {
+    padding: 20px;
+    gap: 6px;
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .carousel-mode .cap-number {
+    font-size: 1.3rem;
+  }
+
+  .carousel-mode .capability-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .carousel-mode .capability-card p {
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .carousel-controls {
+    margin-top: 12px;
+  }
+
+  .about-info-row {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .about-info-card {
+    padding: 12px 16px;
+    gap: 12px;
+    border-radius: 10px;
+  }
+
+  .info-card-icon {
+    font-size: 1.1rem;
+  }
+
+  .info-card-label {
+    font-size: 0.6rem;
+  }
+
+  .info-card-value {
+    font-size: 0.82rem;
+  }
+
   .about-stats {
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .stat-number {
+    font-size: 1.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.62rem;
   }
 
   .stat-divider {
