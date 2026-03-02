@@ -162,7 +162,20 @@ img {
 
 .section-big-title .outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.15);
+  -webkit-text-stroke: 1.5px rgba(124, 106, 239, 0.2);
+  animation: sectionOutlineGlow 3s ease-in-out infinite;
+}
+
+@keyframes sectionOutlineGlow {
+  0%, 100% {
+    -webkit-text-stroke: 1.5px rgba(124, 106, 239, 0.2);
+    filter: drop-shadow(0 0 4px rgba(124, 106, 239, 0.15));
+  }
+  50% {
+    -webkit-text-stroke: 1.5px rgba(155, 141, 247, 0.7);
+    filter: drop-shadow(0 0 10px rgba(124, 106, 239, 0.4))
+           drop-shadow(0 0 20px rgba(155, 141, 247, 0.2));
+  }
 }
 
 .section-big-title .gradient {

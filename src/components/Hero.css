@@ -118,7 +118,20 @@
 
 .hero-big-outline {
   color: transparent;
-  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.12);
+  -webkit-text-stroke: 2px rgba(124, 106, 239, 0.2);
+  animation: outlineGlow 3s ease-in-out infinite;
+}
+
+@keyframes outlineGlow {
+  0%, 100% {
+    -webkit-text-stroke: 2px rgba(124, 106, 239, 0.2);
+    filter: drop-shadow(0 0 4px rgba(124, 106, 239, 0.15));
+  }
+  50% {
+    -webkit-text-stroke: 2px rgba(155, 141, 247, 0.7);
+    filter: drop-shadow(0 0 10px rgba(124, 106, 239, 0.4))
+           drop-shadow(0 0 20px rgba(155, 141, 247, 0.2));
+  }
 }
 
 .hero-big-accent {
@@ -305,6 +318,6 @@
   }
 
   .hero-big-outline {
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
+    -webkit-text-stroke: 1px rgba(124, 106, 239, 0.25);
   }
 }
