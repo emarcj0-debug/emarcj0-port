@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import LenisContext from './LenisContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -12,6 +13,9 @@ import Footer from './components/Footer';
 import './App.css';
 
 function App() {
+  const [lenisInstance, setLenisInstance] = useState(null);
+  const lenisRef = useRef(null);
+
   // Smooth scrolling with Lenis
   useEffect(() => {
     const lenis = new Lenis({
@@ -20,6 +24,9 @@ function App() {
       smoothWheel: true,
       touchMultiplier: 2,
     });
+
+    lenisRef.current = lenis;
+    setLenisInstance(lenis);
 
     function raf(time) {
       lenis.raf(time);
@@ -34,19 +41,21 @@ function App() {
   }, []);
 
   return (
-    <div className="App">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <Education />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <LenisContext.Provider value={lenisInstance}>
+      <div className="App">
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Experience />
+          <Projects />
+          <Skills />
+          <Education />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </LenisContext.Provider>
   );
 }
 

@@ -5,6 +5,7 @@ import { FaLinkedinIn } from 'react-icons/fa';
 import ScrollGrid from './ScrollGrid';
 import FlickerText from './FlickerText';
 import Lenis from 'lenis';
+import { useLenis } from '../LenisContext';
 import './Projects.css';
 
 const categories = [
@@ -30,14 +31,7 @@ const projectsData = [
     special: false,
     link: 'https://jay-marc-merilo-portfolio1.netlify.app/portfolio/',
   },
-  {
-    title: 'Doki Takoyaki',
-    description: 'A landing page for a takoyaki food brand with a fun, vibrant design showcasing the menu and brand identity.',
-    image: '/Doki-Takoyaki.png',
-    roles: ['Front-end Developer'],
-    special: false,
-    link: 'https://jay-marc-merilo-portfolio1.netlify.app/portfolio/',
-  },
+
   {
     title: 'AutoSort',
     description: 'A utility tool that automatically sorts and organizes data with a clean, efficient interface.',
@@ -54,21 +48,43 @@ const projectsData = [
     special: false,
     link: 'https://jay-marc-merilo-portfolio.netlify.app/',
   },
+    {
+    title: 'Doki Takoyaki',
+    description: 'A E-commerce website for a fictional takoyaki brand, featuring a vibrant design and user-friendly interface to explore the menu and place orders.',
+    image: '/Doki-Takoyaki.png',
+    roles: ['Front-end Developer'],
+    special: false,
+    link: 'https://jay-marc-merilo-portfolio1.netlify.app/portfolio/',
+  },
+    {
+    title: 'Coziest',
+    description: 'A E-commerce website for a blanket brand, featuring a cozy design and user-friendly interface to explore the products and place orders.',
+    image: '/Coziest.png',
+    roles: ['Front-end Developer'],
+    special: false,
+    link: 'https://jay-marc-merilo-portfolio1.netlify.app/portfolio/',
+  },
 ];
 
 const Projects = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: false, amount: 0.15 });
   const [showGallery, setShowGallery] = useState(false);
+  const mainLenis = useLenis();
 
   const galleryRef = useRef(null);
 
   // Lock body scroll when gallery is open & init Lenis smooth scroll for gallery
   useEffect(() => {
     if (!showGallery) {
+      // Resume main page smooth scroll
+      if (mainLenis) mainLenis.start();
       document.body.style.overflow = '';
       return;
     }
+
+    // Stop main page smooth scroll so it doesn't conflict
+    if (mainLenis) mainLenis.stop();
     document.body.style.overflow = 'hidden';
 
     const el = galleryRef.current;
@@ -93,7 +109,7 @@ const Projects = () => {
       lenis.destroy();
       document.body.style.overflow = '';
     };
-  }, [showGallery]);
+  }, [showGallery, mainLenis]);
 
   const handleViewAll = (e) => {
     e.preventDefault();
